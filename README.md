@@ -13,6 +13,12 @@ This is an **unofficial prerelease** of the Alterra Hub suite for the original S
 5. For Home Solutions, download [NAudio 1.10.0 from NuGet](https://www.nuget.org/packages/NAudio/1.10.0). Open the downloaded package as a ZIP and copy `lib/net35/NAudio.dll` into `BepInEx/plugins/FCS_HomeSolutions`.
 6. Launch the game from Steam. The Alterra Hub PDA opens and closes with F2.
 
+### Restore fullscreen on Windows
+
+Subnautica test launches can leave Unity's display preferences set to windowed mode. If that happens, close the game and check **Steam → Subnautica → Properties → General → Launch Options**. Remove any `-screen-fullscreen 0`, `-screen-width`, or `-screen-height` values left from testing. To request fullscreen on the next launch, use `-screen-fullscreen 1 -window-mode borderless`. [Unity launch options](https://docs.unity3d.com/2019.4/Documentation/Manual/PlayerCommandLineArguments.html)
+
+If Subnautica still starts windowed, use the optional [Windows display reset script](tools/Restore-SubnauticaFullscreen.ps1). Close Subnautica, then run the script in PowerShell under the Windows account you normally use to play. It saves a backup of the four affected settings in your local app data and restores the game's stored display defaults. This operates on the Windows display preferences for Subnautica and requires no reinstall.
+
 ## Asset archive versions
 
 | Pack | FCStudios archive tested |
