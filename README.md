@@ -33,3 +33,6 @@ All six packs loaded together on build 83031. A fresh Creative save passed a Rem
 Use the .NET SDK on Windows. Run `dotnet build -c Release -p:RestoreLockedMode=true` against each of the six `.csproj` files starting with `FCS_AlterraHub`. The repository's `NuGet.Config` supplies the package feeds.
 
 The source retains the original [MIT license](LICENSE.txt) and copyright notice. This prerelease links to the original assets and distributes the rebuilt compatibility DLLs.
+
+
+I am not affiliated at all with FCStudios and this is completely unoffical
