@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <DefineConstants>SUBNAUTICA;SUBNAUTICA_LIVING_LARGE</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Mono/AlterraHub/AlterraHubController.cs" />
+    <Compile Remove="Mono/AlterraHub/AlterraHubDisplay.cs" />
+    <Compile Remove="Mono/AlterraHub/Encyclopedia/Encyclopedia.cs" />
+    <Compile Remove="Mono/AlterraHub/PanelGroup.cs" />
+    <Compile Remove="Mono/AlterraHub/PanelHelper.cs" />
+    <Compile Remove="Mono/AlterraHub/TabButton.cs" />
+    <Compile Remove="Mono/AlterraHub/TabGroup.cs" />
+    <PackageReference Include="Subnautica.Nautilus" Version="[1.0.0-pre.53]" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="[1.0.3]" PrivateAssets="all" />
+    <Compile Include="..\FCSCommon\Utilities\*.cs" Link="FCSCommon\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
+

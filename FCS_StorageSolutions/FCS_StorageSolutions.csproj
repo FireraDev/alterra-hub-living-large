@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <DefineConstants>SUBNAUTICA;SUBNAUTICA_LIVING_LARGE</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="FCS_AlterraHub.Helpers" />
+    <ProjectReference Include="../FCS_AlterraHub/FCS_AlterraHub.csproj" />
+    <PackageReference Include="Subnautica.Nautilus" Version="[1.0.0-pre.53]" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="[1.0.3]" PrivateAssets="all" />
+    <Compile Include="..\FCSCommon\Utilities\QuickLogger.cs" Link="FCSCommon\QuickLogger.cs" />
+  </ItemGroup>
+</Project>
