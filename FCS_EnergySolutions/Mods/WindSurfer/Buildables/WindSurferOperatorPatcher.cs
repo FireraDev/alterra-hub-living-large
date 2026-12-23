@@ -196,6 +196,11 @@ namespace FCS_EnergySolutions.Mods.WindSurfer.Buildables
             var pr = prefab.AddComponent<BasePowerRelay>();
             pr.maxOutboundDistance = 0;
             pr.subRoot = sr;
+            // The relay initializes a preview even though the Operator cannot build vanilla power links.
+            var powerPreview = new GameObject("PowerRelayPreview");
+            powerPreview.transform.SetParent(prefab.transform, false);
+            powerPreview.SetActive(false);
+            pr.powerSystemPreviewPrefab = powerPreview;
 
             UWEHelpers.CreateStorageContainer(prefab.FindChild("InternalStorage"), prefab.FindChild("StorageRoot"), ClassID, "Storage Locker", 6, 8);
 
@@ -242,9 +247,12 @@ namespace FCS_EnergySolutions.Mods.WindSurfer.Buildables
     {
         public override void Awake()
         {
-            var interiorTrigger = gameObject.FindChild("InteriorTrigger").EnsureComponent<InteriorTrigger>();
+            var interior = gameObject.FindChild("InteriorTrigger");
+            if (interior != null)
+                interior.EnsureComponent<InteriorTrigger>();
             this.LOD = GetComponent<BehaviourLOD>();
             this.rb = GetComponent<Rigidbody>();
+            this.worldForces = GetComponent<WorldForces>();
             this.isBase = true;
             this.lightControl = GetComponentInChildren<LightingController>();
             this.modulesRoot = gameObject.transform;
@@ -272,28 +280,52 @@ namespace FCS_EnergySolutions.Mods.WindSurfer.Buildables
     internal class InteriorTrigger : MonoBehaviour
     {
         private SubRoot _subRoot;
-
+        private BoxCollider _volume;
 
         private void Awake()
         {
-            _subRoot = gameObject.GetComponentInParent<SubRoot>();
+            _subRoot = GetComponentInParent<SubRoot>();
+            _volume = GetComponent<BoxCollider>();
+            if (_volume == null)
+                return;
+
+            // The bundle marks the floor with a shallow trigger. Include the occupied room above it.
+            var roomHeightAboveTrigger = Vector3.up * (2.3f / _volume.transform.TransformVector(Vector3.up).magnitude);
+            _volume.center += roomHeightAboveTrigger * .5f;
+            _volume.size += roomHeightAboveTrigger;
         }
 
-
-        private void OnTriggerEnter(Collider collider)
+        private void FixedUpdate()
         {
-            if (_subRoot != null)
+            var player = Player.main;
+            if (player == null || _subRoot == null || _volume == null)
+                return;
+
+            var currentSub = player.GetCurrentSub();
+            if (currentSub != null && currentSub != _subRoot)
+                return;
+
+            // The active player collider changes with the movement mode and can be disabled during Unstuck.
+            var center = player.playerController.GetPlayerCenterPosition();
+            bool inside = _volume.enabled && _volume.bounds.Contains(center) &&
+                (_volume.ClosestPoint(center) - center).sqrMagnitude < .0001f;
+
+            if (currentSub == _subRoot)
             {
-                Player.main.SetCurrentSub(_subRoot);
+                if (!inside)
+                    player.SetCurrentSub(null);
+            }
+            else if (inside && player.GetVehicle() == null && player.currentEscapePod == null)
+            {
+                player.SetCurrentSub(_subRoot);
             }
         }
 
-        private void OnTriggerExit(Collider collider)
+        private void OnDisable()
         {
-            if (_subRoot != null)
-            {
-                Player.main.SetCurrentSub(null);
-            }
+            var player = Player.main;
+            if (player != null && _subRoot != null && player.GetCurrentSub() == _subRoot)
+                player.SetCurrentSub(null);
         }
     }
 }

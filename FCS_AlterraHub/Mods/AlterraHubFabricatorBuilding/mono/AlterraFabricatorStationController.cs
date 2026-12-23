@@ -26,6 +26,7 @@ namespace FCS_AlterraHub.Mods.AlterraHubFabricatorBuilding.Mono
     {
         public static AlterraFabricatorStationController Main;
         private const int PowercellReq = 5;
+        private const float MaxFixtureIntensity = 1.5f;
         internal bool IsPowerOn => _generator.IsAllSlotsOccupied() && _isBaseOn;
         public Transform BaseTransform { get; set; }
 
@@ -170,7 +171,7 @@ namespace FCS_AlterraHub.Mods.AlterraHubFabricatorBuilding.Mono
 
             MaterialHelpers.ChangeEmissionColor(AlterraHub.BaseDecalsEmissiveController, gameObject, Color.red);
             MaterialHelpers.ChangeEmissionColor(AlterraHub.BaseLightsEmissiveController, gameObject, Color.red);
-            MaterialHelpers.ChangeEmissionStrength(AlterraHub.BaseLightsEmissiveController, gameObject, 2f);
+            MaterialHelpers.ChangeEmissionStrength(AlterraHub.BaseLightsEmissiveController, gameObject, 1f);
             MaterialHelpers.ChangeSpecSettings(AlterraHub.BaseDecalsExterior, AlterraHub.TBaseSpec, gameObject, 2.61f,
                 8f);
             MaterialHelpers.ChangeMaterialColor(AlterraHub.BaseSecondaryCol, gameObject, Color.gray);
@@ -310,6 +311,7 @@ namespace FCS_AlterraHub.Mods.AlterraHubFabricatorBuilding.Mono
             _lights = gameObject.GetComponentsInChildren<Light>();
             foreach (Light light in _lights)
             {
+                light.intensity = Mathf.Min(light.intensity, MaxFixtureIntensity);
                 var tracker = light.gameObject.AddComponent<PlayerDistanceTracker>();
 
                 var manager = light.gameObject.EnsureComponent<LightManager>();
