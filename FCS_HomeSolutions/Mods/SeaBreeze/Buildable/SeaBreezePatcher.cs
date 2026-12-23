@@ -46,7 +46,6 @@ namespace FCS_HomeSolutions.Mods.SeaBreeze.Buildable
             {
                 FCSAlterraHubService.PublicAPI.CreateStoreEntry(TechType, SeaBreezeKitClassID.ToTechType(), 131250, StoreCategory.Home);
                 FCSAlterraHubService.PublicAPI.RegisterPatchedMod(ClassID);
-                SeaBreezeAuxPatcher.AdditionalPatching();
             };
         }
 

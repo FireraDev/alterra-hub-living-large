@@ -94,7 +94,7 @@ namespace FCS_HomeSolutions
 
             ModelPrefab.Initialize();
 
-            AuxPatchers.AdditionalPatching();
+            LanguageHandler.RegisterLocalizationFolder();
             
             //Load Additional Colors
             LoadAdditionalColors();

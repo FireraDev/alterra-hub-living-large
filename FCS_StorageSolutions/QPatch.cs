@@ -49,7 +49,7 @@ namespace FCS_StorageSolutions
 
             var hub = FCSAlterraHubService.PublicAPI;
             hub.RegisterModPack(Mod.ModPackID, Mod.ModBundleName, Assembly.GetExecutingAssembly());
-            AuxPatchers.AdditionalPatching();
+            LanguageHandler.RegisterLocalizationFolder();
 
             if (Configuration.IsRemoteStorageEnabled && AlterraHub.LoadPrefabAssetV2(Mod.AlterraStorageClassName, bundle, out GameObject model))
             {

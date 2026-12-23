@@ -54,7 +54,7 @@ namespace FCS_ProductionSolutions
             FCSAlterraHubService.PublicAPI.OnPurge += Mod.Purge;
             ModelPrefab.Initialize();
 
-            AuxPatchers.AdditionalPatching();
+            LanguageHandler.RegisterLocalizationFolder();
             
             //Harmony
             var harmony = new Harmony("com.productionsolutions.fcstudios");

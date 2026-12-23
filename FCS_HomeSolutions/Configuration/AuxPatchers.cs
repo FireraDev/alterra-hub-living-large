@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using Nautilus.Handlers;
 using UnityEngine;
 
 namespace FCS_HomeSolutions.Configuration
@@ -8,82 +6,11 @@ namespace FCS_HomeSolutions.Configuration
     {
         private const string ModKey = "AHS";
 
-        private static readonly Dictionary<string, string> LanguageDictionary = new Dictionary<string, string>
-        {
-            { $"{ModKey}_Max","MAX"},
-            { $"{ModKey}_High","HIGH"},
-            { $"{ModKey}_Min","MIN"},
-            { $"{ModKey}_Low","LOW"},
-            { $"{ModKey}_GatesOpenMessage","Gates are open cannot move."},
-            { $"{ModKey}_Save","SAVE"},
-            { $"{ModKey}_SaveLevel","Save Current Level"},
-            { $"{ModKey}_GoingToLevelFormat","Going to floor {0}"},
-            { $"{ModKey}_FloorSelect","Selecting Floor: {0}"},
-            { $"{ModKey}_HoverPadInOperation","Hover Lift Pad is in operation please unlock any prawn suit or yourself."},
-            { $"{ModKey}_UnDockPrawnSuitToEnter","Undock prawn suit to enter."},
-            { $"{ModKey}_ClickToOpen","Click to open {0}."},
-            { $"{ModKey}_NoRecyclerConnected","No Recycler connected to the base"},
-            { $"{ModKey}_TrashReceptacleDumpLabel","Trash Receptacle Bin"},
-            { $"{ModKey}_TrashRecyclerDumpLabel","Trash Recycler Bin"},
-            { $"{ModKey}_TrashRecyclerStatusFormat","Recycling {0} Status:"},
-            { $"{ModKey}_Waiting","WAITING"},
-            { $"{ModKey}_TrashRecyclerStorageFormat","Storage: ({0}/{1})"},
-            { $"{ModKey}_Submit","SUBMIT"},
-            { $"{ModKey}_ToBaseNotEnoughPower","Destination base does not have enough power to teleport"},
-            { $"{ModKey}_BaseNotEnoughPower","This base does not have enough power to teleport"},
-            { $"{ModKey}_HomeNetworkToggle","Home Network"},
-            { $"{ModKey}_HomeNetworkToggleDesc","Shows all available teleporters at this base."},
-            { $"{ModKey}_GlobalNetworkToggle","Global Network"},
-            { $"{ModKey}_GlobalNetworkToggleDesc","Shows all available teleporters that have been set to the global network  at other bases."},
-            { $"{ModKey}_Rename","Rename"},
-            { $"{ModKey}_RenameDesc","Renames this teleporter."},
-            { $"{ModKey}_AddToGlobalNetworkToggle","Add To Global Network"},
-            { $"{ModKey}_AddToGlobalNetworkToggleDesc","Allows this teleporter to be visible in the global network."},
-            { $"{ModKey}_LocationFormat","Location: {0}"},
-            { $"{ModKey}_GlobalNetwork","Global Network"},
-            { $"{ModKey}_LocalNetwork","Local Network"},
-            { $"{ModKey}_RequirementsFormat","Teleport Power Requirement: Local ({0}) / Global ({1})"},
-            { $"{ModKey}_Confirm","Confirm"},
-            { $"{ModKey}_Cancel","Cancel"},
-            { $"{ModKey}_PowerAvailable","Power Available"},
-            { $"{ModKey}_TeleportConfirmMessage","Initiate Teleportation?"},
-            { $"{ModKey}_Coordinates","Coordinates"},
-            { $"{ModKey}_CurtainInteractionFormat","Press {0} to change curtain pattern."},
-            { $"{ModKey}_RugInteractionFormat","Press {0} to change rug pattern."},
-            { $"{ModKey}_TeleportCanceledMessage","Something went wrong with the teleport sequence canceled operation for your safety."},
-            { $"{ModKey}_IngredientsFormat","Ingredients: {0}"},
-            { $"{ModKey}_CookedFoods","Cooked Foods"},
-            { $"{ModKey}_OtherFoods","Other Foods"},
-            { $"{ModKey}_CuredFoods","Cured Foods"},
-            { $"{ModKey}_Order","ORDER"},
-            { $"{ModKey}_NothingToCook","Nothing to cook"},
-            { $"{ModKey}_CookerInventoryFull","Alien Chef inventory is full canceling"},
-            { $"{ModKey}_ClickToRotate","Click to rotate"},
-            { $"{ModKey}_PressToToggleLight","Press {0} to toggle led light. \nPress {1}/{2} to change intensity. \nPress {3} to toggle night sensor. \nIntensity: {4} | Night Sensor: {5}"},
-            { $"{ModKey}_TVFormat","Press {0} to turn on/off tv."},
-            { $"{ModKey}_TVFormat2","Press {0}/{1} for volume"},
-            { $"{ModKey}_NotEnoughWaterForBottle","Not enough water for bottle please wait for 50% tank level or more"},
-            { $"{ModKey}_ClickToOpenFormatted","Click to open the {0}"},
-            { $"{ModKey}_ModNotEmptyFormat","Please empty {0} before trying to deconstruct."},
-            { $"{ModKey}_FailedToRecycleFormat","Failed to recycle item: {0}"},
-            { $"{ModKey}_CannotDeleteLevelFormat","Cannot delete level: {0}"},
-            { $"{ModKey}_DeleteLevelConfirmation","Are you sure you would like to delete level ({0})"},
-            { $"{ModKey}_MovingTo","MOVING TO"},
-            { $"{ModKey}_FloorLevel","FLOOR LEVEL"},
-            { $"{ModKey}_QuantumPowerBankFull","Quantum Power Bank is already full"},
-        };
 
-        internal static void AdditionalPatching()
-        {
-            foreach (KeyValuePair<string, string> languageEntry in LanguageDictionary)
-            {
-                LanguageHandler.SetLanguageLine(languageEntry.Key, languageEntry.Value);
-            }
-        }
 
         private static string GetLanguage(string key)
         {
-            return LanguageDictionary.ContainsKey(key) ? Language.main.Get(key) : "N/A";
+            return Language.main.Get(key);
         }
 
         internal static string Max()

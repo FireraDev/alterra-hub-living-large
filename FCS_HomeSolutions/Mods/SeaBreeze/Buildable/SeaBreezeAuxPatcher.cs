@@ -1,4 +1,3 @@
-using Nautilus.Handlers;
 
 namespace FCS_HomeSolutions.Mods.SeaBreeze.Buildable
 {
@@ -7,7 +6,7 @@ namespace FCS_HomeSolutions.Mods.SeaBreeze.Buildable
         private const string StorageLabelKey = "SeaBreezeStorage";
         private const string FcsWorkBenchErrorMessageKey = "FCSWorkBenechErrorMessage";
         private const string SeaBreezeFullKey = "SeaBreezeFull";
-        private const string ItemNotAllowedKey = "ItemNotAllowed";
+        private const string ItemNotAllowedKey = "SB_ItemNotAllowed";
         private const string OnSeabreezeHoverkey = "OnSeabreezeHover";
         private const string ItemKey = "SB_Items";
         private const string EditUnitNameKey = "SB_EditName";
@@ -29,30 +28,6 @@ namespace FCS_HomeSolutions.Mods.SeaBreeze.Buildable
             return Language.main.Get(StorageLabelKey);
         }
 
-        internal static void AdditionalPatching()
-        {
-            LanguageHandler.SetLanguageLine(OnSeabreezeHoverkey, "Add to SeaBreeze");
-            LanguageHandler.SetLanguageLine(StorageLabelKey, "SeaBreeze Receptacle");
-            LanguageHandler.SetLanguageLine(OnHoverUnpoweredKey, "Insufficient power");
-            LanguageHandler.SetLanguageLine(FcsWorkBenchErrorMessageKey, "FCS Tech Workbench Mod not found please install.");
-            LanguageHandler.SetLanguageLine(SeaBreezeFullKey, "SeaBreeze is full and cannot add anymore items.");
-            LanguageHandler.SetLanguageLine(ItemNotAllowedKey, "Food items allowed only.");
-            LanguageHandler.SetLanguageLine(ItemKey, "Item/s");
-            LanguageHandler.SetLanguageLine(EditUnitNameKey, $"Edit {SeaBreezeBuildable.SeaBreezeFriendly} Name");
-            LanguageHandler.SetLanguageLine(ColorPickerKey, $"Color Picker");
-            LanguageHandler.SetLanguageLine(GoHomeKey, "Home");
-            LanguageHandler.SetLanguageLine(PowerBTNMessageKey, "Power Button");
-            LanguageHandler.SetLanguageLine(DumpButtonKey, "Open Seabreeze");
-            LanguageHandler.SetLanguageLine(FoodCButtonKey, "Food Items");
-            LanguageHandler.SetLanguageLine(WaterCButtonKey, "Water Items");
-            LanguageHandler.SetLanguageLine(TrashButtonKey, "Trash");
-            LanguageHandler.SetLanguageLine(TrashMessageKey, "All rotten food will be moved here");
-            LanguageHandler.SetLanguageLine(NotEmptyKey, "SeaBreeze is not empty cannot destroy!.");
-            LanguageHandler.SetLanguageLine(NoPowerKey, "POWERED OFF");
-            LanguageHandler.SetLanguageLine(DumpMessageKey, "Add items to the seabreeze");
-            LanguageHandler.SetLanguageLine(TakeItemFormatKey, "Take {0}");
-        }
-        
         public static string SeaBreezeFull()
         {
             return Language.main.Get(SeaBreezeFullKey);

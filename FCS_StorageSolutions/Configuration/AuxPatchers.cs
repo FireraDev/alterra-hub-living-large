@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using Nautilus.Handlers;
 
 namespace FCS_StorageSolutions.Configuration
 {
@@ -7,67 +5,11 @@ namespace FCS_StorageSolutions.Configuration
     {
         private const string ModKey = "ASS";
 
-        private static readonly Dictionary<string, string> LanguageDictionary = new Dictionary<string, string>
-        {
-            { $"{ModKey}_OpenAlterraStorage","Open Remote Storage"},
-            { $"{ModKey}_AlterraStorageDumpContainerTitle","Alterra Storage"},
-            { $"{ModKey}_TakeFormat","Take {0}"},
-            { $"{ModKey}_StorageAmountFormat","{0}/{1} Items"},
-            { $"{ModKey}_OpenServerRack","Open Server Rack"},
-            { $"{ModKey}_CloseServerRack","Close Server Rack"},
-            { $"{ModKey}_AddItemToItemDisplay","Add Item"},
-            { $"{ModKey}_AddItemToItemDisplayDesc","Click to add an item to the display to should the quantity in the system"},
-            { $"{ModKey}_NoItemToTake","Please choose an item to display and extract from the network."},
-            { $"{ModKey}_AddItemToNetwork","Add item/s to base"},
-            { $"{ModKey}_AddItemToNetworkDesc","Allows you to add items to your Data Storage network."},
-            { $"{ModKey}_Reset","Reset."},
-            { $"{ModKey}_ItemDisplayResetDesc","Resets the item display so you can choose another item to display."},
-            { $"{ModKey}_RackCountFormat","Racks:{0}"},
-            { $"{ModKey}_ServerCountFormat","Servers:{0}"},
-            { $"{ModKey}_TotalItemFormat","Total Items:{0}/{1}"},
-            { $"{ModKey}_TotalItemFormat2","Total Items:{0}"},
-            { $"{ModKey}_Rename","Rename"},
-            { $"{ModKey}_RenameDesc","Rename this base's name."},
-            { $"{ModKey}_GlobalNetwork","Global Network"},
-            { $"{ModKey}_Multiplier","Multiplier"},
-            { $"{ModKey}_MultiplierDesc","Allows you to extract more with one click."},
-            { $"{ModKey}_SearchItem","Search item..."},
-            { $"{ModKey}_RackNotEmpty","Cannot deconstruct rack is not empty."},
-            { $"{ModKey}_AddServer","Add Server"},
-            { $"{ModKey}_AddServerDesc","Add server to formatting station to add filters."},
-            { $"{ModKey}_FilterItemName","Item: {0}"},
-            { $"{ModKey}_FilterCategoryName","Category: {0}"},
-            { $"{ModKey}_MoonpoolSettings","Moonpool Settings"},
-            { $"{ModKey}_AddToBlackList","Add item to blacklist"},
-            { $"{ModKey}_CraftFormatted","Add {0} to queue"},
-            { $"{ModKey}_EnterAmount","Enter Amount"},
-            { $"{ModKey}_AmountIsZero","{0} entry amount is 0 please specify ab amount."},
-            { $"{ModKey}_CurrentBase","[Current Base]"},
-            { $"{ModKey}_RemoteBase","[Remote Base]"},
-            { $"{ModKey}_IsFormatted","Is Formatted:"},
-            { $"{ModKey}_Filters","Filters:"},
-            { $"{ModKey}_PowerButton","Power Button"},
-            { $"{ModKey}_RenameRemoteStorage","Rename this remote storage"},
-            { $"{ModKey}_OpenItemTransferUnit","Click to Add/Remove connections  between this base and devices"},
-            { $"{ModKey}_PleaseSelectAnItemToCraft","Please select an item to craft by clicking the (?)."},
-            { $"{ModKey}_MaxTransceiverOperations","Cannot add anymore operations for the transceiver. Please add another transceiver to your base"},
-            { $"{ModKey}_AllItemsNotAvailableToCraft","There are missing ingredients!\n  Please check (Requirements Not Met Section) on the crafter. The crafter will try to craft the missing requirements. Please check crafters constantly to make sure it hasnt become stuck due to missing items."},
-            { $"{ModKey}_DiskEjectButton","Press the eject button to remove the disk."},
-            { $"{ModKey}_DiskConfigButton","Press the gear to add filters and change disk name."},
-            { $"{ModKey}_TransceiversCantFilter","Invalid Action: Transceivers cannot accept filters"},
-        };
         
-        internal static void AdditionalPatching()
-        {
-            foreach (KeyValuePair<string, string> languageEntry in LanguageDictionary)
-            {
-                LanguageHandler.SetLanguageLine(languageEntry.Key, languageEntry.Value);
-            }
-        }
 
         private static string GetLanguage(string key)
         {
-            return LanguageDictionary.ContainsKey(key) ? Language.main.Get(LanguageDictionary[key]) : string.Empty;
+            return Language.main.Get(key);
         }
 
         internal static string OpenAlterraStorage()

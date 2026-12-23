@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using Nautilus.Handlers;
 
 namespace FCS_LifeSupportSolutions.Configuration
 {
@@ -7,32 +5,11 @@ namespace FCS_LifeSupportSolutions.Configuration
     {
         private const string ModKey = "ALS";
 
-        private static readonly Dictionary<string, string> LanguageDictionary = new Dictionary<string, string>
-        {
-            { $"{ModKey}_Clear","CLEAR"},
-            { $"{ModKey}_Purchase","PURCHASE"},
-            { $"{ModKey}_Cost","COST: {0}"},
-            { $"{ModKey}_InvalidItem","INVALID ITEM NUMBER"},
-            { $"{ModKey}_NoDebitCard","NO DEBIT CARD DETECTED"},
-            { $"{ModKey}_NotEnoughCredit","NOT ENOUGH CREDIT"},
-            { $"{ModKey}_NoMedKitsToTake","There are no MedKits please wait for more to generate."},
-            { $"{ModKey}_HealPlayer","Heal Player"},
-            { $"{ModKey}_TakeOxygen","TAKE OXYGEN"},
-            { $"{ModKey}_TakeOxygenDesc","Gives you oxygen directly from the base utility unit"},
-            { $"{ModKey}_HasPipeAttachment","Tank has pipe attached please disconnect pipe to deconstruct."},
-        };
 
-        internal static void AdditionalPatching()
-        {
-            foreach (KeyValuePair<string, string> languageEntry in LanguageDictionary)
-            {
-                LanguageHandler.SetLanguageLine(languageEntry.Key, languageEntry.Value);
-            }
-        }
 
         private static string GetLanguage(string key)
         {
-            return LanguageDictionary.ContainsKey(key) ? Language.main.Get(key) : "N/A";
+            return Language.main.Get(key);
         }
 
         public static string Clear()

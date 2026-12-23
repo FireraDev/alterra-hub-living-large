@@ -54,7 +54,7 @@ namespace FCS_LifeSupportSolutions
             FCSAlterraHubService.PublicAPI.RegisterModPack(Mod.ModPackID, Mod.ModBundleName, Assembly.GetExecutingAssembly());
             FCSAlterraHubService.PublicAPI.RegisterEncyclopediaEntry(Mod.ModPackID);
 
-            AuxPatchers.AdditionalPatching();
+            LanguageHandler.RegisterLocalizationFolder();
             ModelPrefab.Initialize();
 
             if (Configuration.IsEnergyPillVendingMachineEnabled)

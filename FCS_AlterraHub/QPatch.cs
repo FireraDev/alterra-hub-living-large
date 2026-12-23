@@ -123,7 +123,7 @@ namespace FCS_AlterraHub
             //Register debug commands
             ConsoleCommandsHandler.RegisterConsoleCommands(typeof(DebugCommands));
 
-            AlterraHub.AdditionalPatching();
+            LanguageHandler.RegisterLocalizationFolder();
 
             Mod.RegisterVoices();
         }

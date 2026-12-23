@@ -67,7 +67,7 @@ namespace FCS_EnergySolutions
             FCSAlterraHubService.PublicAPI.RegisterModPack(Mod.ModPackID, Mod.ModBundleName, Assembly.GetExecutingAssembly());
             FCSAlterraHubService.PublicAPI.RegisterEncyclopediaEntry(Mod.ModPackID);
 
-            AuxPatchers.AdditionalPatching();
+            LanguageHandler.RegisterLocalizationFolder();
 
             if (Configuration.IsAlterraGenEnabled)
             {

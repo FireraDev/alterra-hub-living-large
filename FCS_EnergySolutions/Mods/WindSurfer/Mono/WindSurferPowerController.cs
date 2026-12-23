@@ -82,11 +82,11 @@ namespace FCS_EnergySolutions.Mods.WindSurfer.Mono
         {
             HandReticle main = HandReticle.main;
 
-            var mainString = Language.main.GetFormat(AuxPatchers.WindSurferOnHover(), _mono.UnitID,
+            var mainString = string.Format(AuxPatchers.WindSurferOnHover(), _mono.UnitID,
                 Mathf.RoundToInt(this._powerSource.GetPower()), Mathf.RoundToInt(this._powerSource.GetMaxPower()),
                 (_energyPerSec * 60).ToString("N1"));
 
-            var subString = $"For more information press {FCS_AlterraHub.QPatch.Configuration.PDAInfoKeyCode}";
+            var subString = AuxPatchers.MoreInformationPress(FCS_AlterraHub.QPatch.Configuration.PDAInfoKeyCode);
 
 #if SUBNAUTICA
             main.SetTextRaw(HandReticle.TextType.Hand, mainString);

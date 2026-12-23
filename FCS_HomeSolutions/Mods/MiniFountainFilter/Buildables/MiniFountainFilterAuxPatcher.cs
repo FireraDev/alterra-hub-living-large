@@ -1,5 +1,4 @@
 using FCSCommon.Utilities;
-using Nautilus.Handlers;
 
 namespace FCS_HomeSolutions.Mods.MiniFountainFilter.Buildables
 {
@@ -17,11 +16,6 @@ namespace FCS_HomeSolutions.Mods.MiniFountainFilter.Buildables
             QuickLogger.Debug("Additional Properties");
             BuildableName = this.FriendlyName;
             TechTypeID = this.TechType;
-
-            LanguageHandler.SetLanguageLine(OnHoverKey, "On Hover");
-            LanguageHandler.SetLanguageLine(UnitNotEmptyKey, "One or both of the container are not empty.");
-            LanguageHandler.SetLanguageLine(StorageLabelKey, $"{MiniFountainFilterFriendly} Receptacle");
-            LanguageHandler.SetLanguageLine(BottlesKey, $"Bottle(s)");
         }
 
         private const string OnHoverKey = "MFF_OnHover";

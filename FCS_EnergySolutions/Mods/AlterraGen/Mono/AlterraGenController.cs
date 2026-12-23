@@ -97,7 +97,7 @@ namespace FCS_EnergySolutions.Mods.AlterraGen.Mono
             if (DumpContainer == null)
             {
                 DumpContainer = gameObject.AddComponent<DumpContainer>();
-                DumpContainer.Initialize(transform,"AlterraGen Receptacle",PowerManager,4,4);
+                DumpContainer.Initialize(transform, AuxPatchers.AlterraGenReceptacle(), PowerManager, 4, 4);
             }
             
             if (DisplayManager == null)

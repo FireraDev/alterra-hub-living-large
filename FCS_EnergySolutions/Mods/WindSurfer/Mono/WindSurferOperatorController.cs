@@ -389,7 +389,7 @@ namespace FCS_EnergySolutions.Mods.WindSurfer.Mono
                 var kit = PlatFormKitMode == PlatformKitModes.TurbinePlatform
                     ? Language.main.Get(_windSurferKitTechType)
                     : Language.main.Get(_windSurferPlatformKitTechType);
-                _messageBox.Show($"No {kit} found in your inventory.", FCSMessageButton.OK, null);
+                _messageBox.Show(AuxPatchers.NoKitInInventory(kit), FCSMessageButton.OK, null);
                 result.Set(false);
                 yield break;
             }
@@ -596,7 +596,7 @@ namespace FCS_EnergySolutions.Mods.WindSurfer.Mono
 
         private IEnumerator DestroyOperator(PlatformController controller, HoloGraphControl holoGraphControl)
         {
-            QuickLogger.ModMessage( $"Please leave Wind Surfer Operator. This building will deconstruct in 5 seconds.");
+            QuickLogger.ModMessage(AuxPatchers.LeaveWindSurferOperator());
             _removingPlatform = true;
             yield return new WaitForSeconds(5);
             RemovePlatform(controller, holoGraphControl);

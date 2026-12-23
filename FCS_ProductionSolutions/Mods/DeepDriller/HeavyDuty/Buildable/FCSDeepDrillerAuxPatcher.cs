@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using Nautilus.Handlers;
 
 namespace FCS_ProductionSolutions.Mods.DeepDriller.HeavyDuty.Buildable
 {
@@ -9,77 +7,17 @@ namespace FCS_ProductionSolutions.Mods.DeepDriller.HeavyDuty.Buildable
         internal static string BuildableName { get; private set; }
         internal static TechType TechTypeID { get; private set; }
         
-        private static readonly Dictionary<string, string> LanguageDictionary = new Dictionary<string, string>
-        {
-            { $"{ModKey}_Stop","STOP"},
-            { $"{ModKey}_ItemNotAllowed","Cannot place this item in here."},
-            { $"{ModKey}_OnlyPowercellsAllowed","Only powercells are allowed."},
-            { $"{ModKey}_NextPage","Next Page"},
-            { $"{ModKey}_PrevPage","Previous Page"},
-            { $"{ModKey}_ItemsButton","Go to inventory page."},
-            { $"{ModKey}_ProgrammingButton","Go to programming page."},
-            { $"{ModKey}_SettingsButton","Go to settings page."},
-            { $"{ModKey}_TakeFormatted","Take {0}"},
-            { $"{ModKey}_OilTankNotEmptyFormat","Cannot add anymore lubricant at this time try again in {0} minutes"},
-            { $"{ModKey}_OilTankDropContainerTitle","Lubricant Tank Dump Receptacle."},
-            { $"{ModKey}_PowercellDumpContainerTitle","PowerCell Draining Receptacle."},
-            { $"{ModKey}_AddProgramButton","Add a upgrade function to the drill."},
-            { $"{ModKey}_InvalidFunctionFormat","Invalid Function: {0}. This function doesn't exist please check the documentation."},
-            { $"{ModKey}_InvalidClassFormat","Invalid Class: {0}. This class doesn't exist please check the documentation."},
-            { $"{ModKey}_IncorrectParameterFormat", "Incorrect type in parameter expected: {0} ex: ({1};) ."},
-            { $"{ModKey}_IncorrectAmountOfParameterFormat", "Incorrect amount of parameters expected {0} got {1}."},
-            { $"{ModKey}_NotOreErrorFormat", "TechType {0} is not an ore."},
-            { $"{ModKey}_FilterButton", "Toggle Filters."},
-            { $"{ModKey}_FilterButtonDesc", "With filters enabled the drill will only drill the checked items, with filters disabled all items in the list will be drilled."},
-            { $"{ModKey}_ToggleRangeButtonToolTip", "Show/Hide Range"},
-            { $"{ModKey}_ExportToggleButtonToolTip", "Toggle export to Alterra Storage."},
-            { $"{ModKey}_AddLubricantButtonToolTip", "Add lubricant to drill."},
-            { $"{ModKey}_AddPowerButtonToolTip", "Add power to drill."},
-            { $"{ModKey}_PowercellDrainButtonToolTip", "Add power from draining powercells."},
-            { $"{ModKey}_LubeRefillButtonToolTip", "Refill lubricant tank."},
-            { $"{ModKey}_LubeRefillButtonDescToolTip", "Refill lubricant tank for the drill to use for operation."},
-            { $"{ModKey}_AlterraStorageButtonToolTip", "Change Alterra Storage connection settings."},
-            { $"{ModKey}_GoToHomeToolTip", "Go to home page."},
-            { $"{ModKey}_GoToSettingsToolTip", "Go to settings page."},
-            { $"{ModKey}_BlackListToggleToolTip", "Blacklist Toggle."},
-            { $"{ModKey}_BlackListDesc", "While in whitelist mode all checked items will be allowed in the drill, while in blacklist mode checked items will not be allowed. Blacklist Enabled: {0}."},
-            { $"{ModKey}_AlterraStorageToggleToolTip", "Alterra Storage toggle."},
-            { $"{ModKey}_AlterraStorageToggleDesc", "Toggles whether  the driller exports its items to a nearby Alterra Storage."},
-            { $"{ModKey}_AlterraStorageRangeToggleToolTip", "Alterra Storage Range Viewer Toggle."},
-            { $"{ModKey}_AlterraStorageRangeToggleDesc", "Toggles the range ring that show the search radius for nearby Alterra Storage."},
-            { $"{ModKey}_RemoveAllItems", "Deep Driller is not empty please remove all items to deconstruct."},
-            { $"{ModKey}_ProgrammingAddBTNDesc", "Allows you to add more functionality to your drill with functions."},
-            { $"{ModKey}_ProgrammingTemplateBTN", "Programming Templates."},
-            { $"{ModKey}_ProgrammingTemplateBTNDesc", "Shows all available functions the drill can use."},
-            { $"{ModKey}_OresPerDay", "Ores Per Day:"},
-            { $"{ModKey}_PowerConsumption", "Power Consumption:"},
-            { $"{ModKey}_BiomeFormat", "Current Biome: {0}"},
-            { $"{ModKey}_InventoryStorageFormat", "INVENTORY: Items {0}/{1}"},
-            { $"{ModKey}_Idle", "Idle"},
-            { $"{ModKey}_Drilling", "Drilling"},
-            { $"{ModKey}_NoPower", "No Power"},
-            { $"{ModKey}_NeedsOil", "Lubricant Needed"},
-            { $"{ModKey}_DrillDeactivated", "Drill Deactivated"},
-            { $"{ModKey}_BaseIDErrorFormat", "Base {0} is either to far away or the ID is incorrect."},
-            { $"{ModKey}_DrillBeaconPage", "Beacon Settings Page"},
-            { $"{ModKey}_NoLubricantFound", "No Lubricant found in player inventory."},
-        };
 
 
         private void AdditionalPatching()
         {
             BuildableName = this.FriendlyName;
             TechTypeID = this.TechType;
-
-            foreach (KeyValuePair<string, string> languageEntry in LanguageDictionary)
-            {
-                LanguageHandler.SetLanguageLine(languageEntry.Key, languageEntry.Value);
-            }
         }
 
         private static string GetLanguage(string key)
         {
-            return LanguageDictionary.ContainsKey(key) ? Language.main.Get(key) : "N/A";
+            return Language.main.Get(key);
         }
         
         internal static string PrevPage()

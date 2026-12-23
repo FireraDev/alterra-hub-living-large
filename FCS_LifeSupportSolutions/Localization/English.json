@@ -1,0 +1,13 @@
+{
+  "ALS_Clear": "CLEAR",
+  "ALS_Purchase": "PURCHASE",
+  "ALS_Cost": "COST: {0}",
+  "ALS_InvalidItem": "INVALID ITEM NUMBER",
+  "ALS_NoDebitCard": "NO DEBIT CARD DETECTED",
+  "ALS_NotEnoughCredit": "NOT ENOUGH CREDIT",
+  "ALS_NoMedKitsToTake": "There are no MedKits please wait for more to generate.",
+  "ALS_HealPlayer": "Heal Player",
+  "ALS_TakeOxygen": "TAKE OXYGEN",
+  "ALS_TakeOxygenDesc": "Gives you oxygen directly from the base utility unit",
+  "ALS_HasPipeAttachment": "Tank has pipe attached please disconnect pipe to deconstruct."
+}

@@ -1,5 +1,4 @@
 using FCSCommon.Utilities;
-using Nautilus.Handlers;
 
 namespace FCS_EnergySolutions.Mods.AlterraGen.Buildables
 {
@@ -20,13 +19,6 @@ namespace FCS_EnergySolutions.Mods.AlterraGen.Buildables
             QuickLogger.Debug("Additional Properties");
             BuildableName = FriendlyName;
             TechTypeID = TechType;
-
-            LanguageHandler.SetLanguageLine(OpenDumpContainerKey, "Open Dump Container");
-            LanguageHandler.SetLanguageLine(PowerStateLBLKey, "Power State:");
-            LanguageHandler.SetLanguageLine(PowerUnitLBLKey, "kW:");
-            LanguageHandler.SetLanguageLine(BatteryPercentageLBLKey, "Battery Percentage:");
-            LanguageHandler.SetLanguageLine(BreakerStateLBLKey, "Breaker State:");
-            LanguageHandler.SetLanguageLine(ItemCounterFormatKey, "Items: {0} / {1}");
         }
 
         internal static string OpenDumpContainer()

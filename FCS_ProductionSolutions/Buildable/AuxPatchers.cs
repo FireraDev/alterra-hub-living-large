@@ -1,9 +1,7 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using FCS_AlterraHub.Model.Converters;
-using Nautilus.Handlers;
 
 namespace FCS_ProductionSolutions.Buildable
 {
@@ -13,51 +11,12 @@ namespace FCS_ProductionSolutions.Buildable
         private static StringBuilder _sb = new StringBuilder();
 
 
-        private static readonly Dictionary<string, string> LanguageDictionary = new Dictionary<string, string>
-        {
-            { $"{ModKey}_Scan","SCAN"},
-            { $"{ModKey}_Stop","STOP"},
-            { $"{ModKey}_PressKeyToOperate","Press {0} to activate or deactivate {1}."},
-            { $"{ModKey}_ToggleLight","Light Toggle"},
-            { $"{ModKey}_ToggleLightDesc","Click to turn the harvester light on and off"},
-            { $"{ModKey}_HHBackButton","Back"},
-            { $"{ModKey}_HHBackButtonDesc","Go back to the Hydroponic Harvester home screen"},
-            { $"{ModKey}_PowerUsagePerSecondFormat","Power Usage Per Second : {0}"},
-            { $"{ModKey}_GenerationTimeFormat","Generation Time : {0}"},
-            { $"{ModKey}_MatterAnalyzerHasItems","Please cancel the scan to deconstruct the matter analyzer."},
-            { $"{ModKey}_PleaseClearReplicatorSlot","Please clear the replicator slot before trying to replicate another item."},
-            { $"{ModKey}_PleaseEmptyHarvesterSlot","Harvester slot not empty. Please remove all items before trying to clear."},
-            { $"{ModKey}_PleaseClearHarvesterSlot","Please clear the harvester slot before trying to select another item."},
-            { $"{ModKey}_NotBuildOnBase","Base not found. Please build on/in a base"},
-            { $"{ModKey}_HarvesterSpeedToggle","Speed Switch"},
-            { $"{ModKey}_HarvesterSpeedToggleDesc","Changes the rate of sample replication. Stages: OFF|MIN|LOW|HIGH|MAX"},
-            { $"{ModKey}_HarvesterAddSample","Sample Selector Page"},
-            { $"{ModKey}_HarvesterAddSampleDesc","Opens the dialog that allows you to choose a sample for this slot"},
-            { $"{ModKey}_HarvesterDeleteSample","Remove Sample"},
-            { $"{ModKey}_HarvesterDeleteSampleDesc","Clears this slot. (Slot must be empty to clear or long press to force clear.)"},
-            { $"{ModKey}_AutocrafterItemIsBeingCrafted","Cannot deconstruct because AutoCrafter is currently crafting an item."},
-            { $"{ModKey}_AutocrafterItemsOnBelt","Cannot deconstruct because there are items on the belt."},
-            { $"{ModKey}_CannotSetStandByHasConnections","Standby cannot be set due to this crafter already having connections to other crafters:{0}"},
-            { $"{ModKey}_FilterPageInformation","Filter: {0} | Black List: {1} | Enabled Filters Count : {2}"},
-            { $"{ModKey}_ClearSlotLongPress","Are you sure you would like to clear this slot? (All items will be destroyed)"},
-            { $"{ModKey}_AutocrafterStandbyTxt","Assist Mode Enabled. \n\nParent Crafter: {0}"},
-            { $"{ModKey}_AutocrafterHoverInformation","Assist Mode Enabled: {0} | Continuous Mode: {1} | Is Limited {2} | {3}"},
-            { $"{ModKey}_CraftAmount","Craft Amount: {0} | {1}"},
 
-        };
-
-        internal static void AdditionalPatching()
-        {
-            foreach (KeyValuePair<string, string> languageEntry in LanguageDictionary)
-            {
-                LanguageHandler.SetLanguageLine(languageEntry.Key, languageEntry.Value);
-            }
-        }
 
         private static string GetLanguage(string key)
         {
             var value = $"{ModKey}_{key}";
-            return LanguageDictionary.ContainsKey(value) ? Language.main.Get(value) : "N/A";
+            return Language.main.Get(value);
         }
 
         internal static string Stop()

@@ -189,7 +189,7 @@ namespace FCS_EnergySolutions.Mods.JetStreamT242.Mono
 
             var data1 = new[]
             {
-                Language.main.GetFormat(AuxPatchers.JetStreamOnHover(),
+                string.Format(AuxPatchers.JetStreamOnHover(),
                     _mono.UnitID,Mathf.RoundToInt(this._powerSource.GetPower()),
                     Mathf.RoundToInt(this._powerSource.GetMaxPower()),
                     (_energyPerSec * 60).ToString("N1")),
