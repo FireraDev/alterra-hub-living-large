@@ -163,7 +163,7 @@ namespace FCS_HomeSolutions.Mods.Microwave.Mono
 
                     if (rawItemsCount <= 0)
                     {
-                        QuickLogger.ModMessage("Please add a raw fish to process.");
+                        QuickLogger.ModMessage(Language.main.Get("AHS_AddRawFish"));
                         return;
                     }
 
@@ -175,7 +175,7 @@ namespace FCS_HomeSolutions.Mods.Microwave.Mono
                         }
                         else
                         {
-                            QuickLogger.ModMessage("Please add more salt to start curing.");
+                            QuickLogger.ModMessage(Language.main.Get("AHS_AddCuringSalt"));
                         }
                     }
                     else

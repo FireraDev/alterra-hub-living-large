@@ -73,7 +73,7 @@ namespace FCS_EnergySolutions.Mods.TelepowerPylon.Mono
 
         private void RefreshBaseName()
         {
-            _text.text = $"Base Name : {TargetController.GetBaseName()}";
+            _text.text = string.Format(Language.main.Get("AES_BaseNameFormat"), TargetController.GetBaseName());
         }
 
         private void RefreshToggleState()

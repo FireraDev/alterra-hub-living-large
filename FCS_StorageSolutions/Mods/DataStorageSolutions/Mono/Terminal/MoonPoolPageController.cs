@@ -73,7 +73,7 @@ namespace FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Terminal
                 OnButtonClick, Color.white, new Color(0, 1, 1, 1), 2.5f, AuxPatchers.AddToBlackList());
 
             _pullFromVehicles = _pullFromVehiclesToggleObj.AddComponent<FCSToggleButton>();
-            _pullFromVehicles.TextLineOne = "Pull from vehicles";
+            _pullFromVehicles.TextLineOne = Language.main.Get("ASS_PullFromVehicles");
             _pullFromVehicles.ButtonMode = InterfaceButtonMode.RadialButton;
             _pullFromVehicles.BtnName = "PullFromVehicles";
             _pullFromVehicles.OnButtonClick += OnButtonClick;
@@ -84,7 +84,7 @@ namespace FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Terminal
             }
 
             var backButton = GameObjectHelpers.FindGameObject(gameObject, "BackBTN").AddComponent<FCSButton>();
-            backButton.TextLineOne = "Go Back";
+            backButton.TextLineOne = Language.main.Get("ASS_GoBack");
             backButton.Subscribe((() => { _mono.GoToTerminalPage(TerminalPages.Configuration); }));
 
             _vehiclesSettingsSection = GameObjectHelpers.FindGameObject(gameObject, "MoonPoolSettings");

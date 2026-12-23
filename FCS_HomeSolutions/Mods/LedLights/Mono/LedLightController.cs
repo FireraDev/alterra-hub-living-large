@@ -375,7 +375,7 @@ namespace FCS_HomeSolutions.Mods.LedLights.Mono
             {
                 if (_nightSensor)
                 {
-                    QuickLogger.ModMessage("Please disable Night Sensor.");
+                    QuickLogger.ModMessage(Language.main.Get("AHS_DisableNightSensor"));
                     return;
                 }
 

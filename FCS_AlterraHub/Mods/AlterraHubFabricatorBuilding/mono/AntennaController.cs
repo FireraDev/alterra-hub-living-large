@@ -83,7 +83,7 @@ namespace FCS_AlterraHub.Mods.AlterraHubFabricatorBuilding.Mono
         private void UpdateScreen()
         {
             var fixedBoxes = _electricalBoxes.Count(x => x.IsRepaired);
-            _information.text = $"Error: Please repair all electrical boxes {fixedBoxes}/{_electricalBoxes.Count} and enter 4 digit pin";
+            _information.text = string.Format(Language.main.Get("AHB_AntennaRepairStatusFormat"), fixedBoxes, _electricalBoxes.Count);
 
             if (fixedBoxes >= _electricalBoxes.Count)
             {
@@ -95,7 +95,7 @@ namespace FCS_AlterraHub.Mods.AlterraHubFabricatorBuilding.Mono
                 _numberField.gameObject.SetActive(false);
                 _reactiveBTN.gameObject.SetActive(false);
                 _powerIcon.color = Color.green;
-                _information.text = "Connected";
+                _information.text = Language.main.Get("AHB_AntennaConnected");
                 _information.color = Color.green;
                 CancelInvoke(nameof(UpdateScreen));
             }

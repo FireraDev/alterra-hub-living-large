@@ -44,5 +44,20 @@
   "ASS_AllItemsNotAvailableToCraft": "There are missing ingredients!\n  Please check (Requirements Not Met Section) on the crafter. The crafter will try to craft the missing requirements. Please check crafters constantly to make sure it hasnt become stuck due to missing items.",
   "ASS_DiskEjectButton": "Press the eject button to remove the disk.",
   "ASS_DiskConfigButton": "Press the gear to add filters and change disk name.",
-  "ASS_TransceiversCantFilter": "Invalid Action: Transceivers cannot accept filters"
+  "ASS_TransceiversCantFilter": "Invalid Action: Transceivers cannot accept filters",
+  "ASS_UnitIdFormat": "UNIT ID: {0}",
+  "ASS_RackFull": "Rack is full.",
+  "ASS_PowerUsageFormat": "Power Usage Per Second: {0}",
+  "ASS_ChangeScreen": "Change screen",
+  "ASS_FilterServers": "SERVERS",
+  "ASS_FilterRemoteStorage": "REMOTE STORAGE UNIT",
+  "ASS_FilterLockers": "STORAGE LOCKERS",
+  "ASS_FilterSeaBreeze": "SEABREEZE",
+  "ASS_FilterHarvester": "HARVESTER",
+  "ASS_FilterReplicator": "REPLICATOR",
+  "ASS_PullFromVehicles": "Pull from vehicles",
+  "ASS_GoBack": "Go Back",
+  "ASS_OpenMoonpoolConfiguration": "Go to moonpool configuration.",
+  "ASS_OpenCraftingConfiguration": "Go to crafting configuration.",
+  "ASS_VehicleItemCountFormat": "Item Count: {0}"
 }

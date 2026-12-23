@@ -431,7 +431,7 @@ namespace FCS_AlterraHub.Systems
         public void ResetAccount()
         {
             _accountDetails.ResetAccount();
-            QuickLogger.ModMessage("Account has been reset");
+            QuickLogger.ModMessage(Language.main.Get("AHB_AccountReset"));
         }
 
         public void Purge()

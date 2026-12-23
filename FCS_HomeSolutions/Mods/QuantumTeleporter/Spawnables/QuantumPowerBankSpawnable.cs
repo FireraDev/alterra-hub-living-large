@@ -180,12 +180,12 @@ namespace FCS_HomeSolutions.Mods.QuantumTeleporter.Spawnables
 
                     if (!destinationTeleporter.IsOperational)
                     {
-                        QuickLogger.ModMessage("This teleporter is not Operational.");
+                        QuickLogger.ModMessage(Language.main.Get("AHS_TeleporterOffline"));
                     }
 
                     if (device.Value.Manager.IsSame(Player.main.GetCurrentSub()))
                     {
-                        QuickLogger.ModMessage("Cannot teleport to the same base.");
+                        QuickLogger.ModMessage(Language.main.Get("AHS_TeleporterSameBase"));
                     }
 
                     var powerBankTechType = "QuantumPowerBank".ToTechType();
@@ -212,19 +212,19 @@ namespace FCS_HomeSolutions.Mods.QuantumTeleporter.Spawnables
                             FCSPDAController.Main.GoToPage(PDAPages.Home);
                             FCSPDAController.Main.Close();
                             TeleportManager.TeleportPlayer(bankController, destinationTeleporter, Player.main.IsPiloting() ? QTTeleportTypes.Vehicle : QTTeleportTypes.Global);
-                            QuickLogger.ModMessage("Teleport SuccessFull");
+                            QuickLogger.ModMessage(Language.main.Get("AHS_TeleportSucceeded"));
                             return true;
                         }
 
-                        QuickLogger.ModMessage("Power bank doesn't have enough power for teleporting");
+                        QuickLogger.ModMessage(Language.main.Get("AHS_TeleportNotEnoughCharge"));
                         return false;
                     }
 
-                    QuickLogger.ModMessage("Requires a Quantum Power Bank on person");
+                    QuickLogger.ModMessage(Language.main.Get("AHS_TeleportRequiresPowerBank"));
                     return false;
                 }
 
-                QuickLogger.ModMessage($"Failed to find teleporter with the ID of : {id}");
+                QuickLogger.ModMessage(string.Format(Language.main.Get("AHS_TeleporterNotFoundFormat"), id));
                 return false;
             }
 

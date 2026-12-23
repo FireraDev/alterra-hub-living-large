@@ -165,7 +165,7 @@ namespace FCS_HomeSolutions.Mods.PeeperLoungeBar.Mono
 
                 if (!FCSAlterraHubService.PublicAPI.AccountSystem.HasEnough(_food.Value))
                 {
-                    QuickLogger.ModMessage("Not enough credit");
+                    QuickLogger.ModMessage(Language.main.Get("AHS_LoungeNotEnoughCredit"));
                     PlayAudioTrack("PLB_NotEnoughCredit");
                     return;
                 }

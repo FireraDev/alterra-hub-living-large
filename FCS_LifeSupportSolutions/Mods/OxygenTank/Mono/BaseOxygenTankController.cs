@@ -176,15 +176,15 @@ namespace FCS_LifeSupportSolutions.Mods.OxygenTank.Mono
             if (_oxygenAttachPoint.allowConnection && _oxygenAttachPoint.parentPipeUID != null)
                 _sb.Append($"Pipe Connected");
             else if (_oxygenAttachPoint.allowConnection)
-                _sb.Append($"Searching for Oxygen Pipe");
+                _sb.Append(Language.main.Get("ALS_SearchingForOxygenPipe"));
             else
                 _sb.Append($"Pipe Connection Disabled.");
             _sb.Append(Environment.NewLine);
-            _sb.Append($"Active Tanks: {Manager.ActiveBaseOxygenTankCount}, Required Tank Count: {requiredTankCount}");
+            _sb.Append(string.Format(Language.main.Get("ALS_OxygenTanksFormat"), Manager.ActiveBaseOxygenTankCount, requiredTankCount));
 #if SUBNAUTICA
-            main.SetInteractTextRaw($"{Mod.BaseOxygenTankFriendly} - {UnitID}", _sb.ToString());
+            main.SetInteractTextRaw(string.Format(Language.main.Get("ALS_OxygenTankUnitFormat"), Language.main.Get(Mod.BaseOxygenTankClassID), UnitID), _sb.ToString());
 #else
-            main.SetTextRaw(HandReticle.TextType.Use, $"{Mod.BaseOxygenTankFriendly} - {UnitID}");
+            main.SetTextRaw(HandReticle.TextType.Use, string.Format(Language.main.Get("ALS_OxygenTankUnitFormat"), Language.main.Get(Mod.BaseOxygenTankClassID), UnitID));
             main.SetTextRaw(HandReticle.TextType.UseSubscript, _sb.ToString());
 #endif
         }

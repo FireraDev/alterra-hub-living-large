@@ -128,7 +128,7 @@ namespace FCS_ProductionSolutions.Mods.DeepDriller.HeavyDuty.Mono
                 }
                 else
                 {
-                    QuickLogger.ModMessage($"Deep Driller is to far from base check range in storage settings. {paraResults[0]}");
+                    QuickLogger.ModMessage(string.Format(Language.main.Get("APS_DrillerOutOfRangeFormat"), paraResults[0]));
                 }
 
             }

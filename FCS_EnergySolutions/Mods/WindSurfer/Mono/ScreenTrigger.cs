@@ -50,9 +50,9 @@ namespace FCS_EnergySolutions.Mods.WindSurfer.Mono
             if (base.enabled && !base.selected)
             {
 #if SUBNAUTICA
-                HandReticle.main.SetTextRaw(HandReticle.TextType.Hand, "Use Terminal");
+                HandReticle.main.SetTextRaw(HandReticle.TextType.Hand, Language.main.Get("AES_UseTerminal"));
 #else
-                HandReticle.main.SetTextRaw(HandReticle.TextType.Use, "Use Terminal");
+                HandReticle.main.SetTextRaw(HandReticle.TextType.Use, Language.main.Get("AES_UseTerminal"));
 #endif
                 HandReticle.main.SetIcon(HandReticle.IconType.Interact);
             }

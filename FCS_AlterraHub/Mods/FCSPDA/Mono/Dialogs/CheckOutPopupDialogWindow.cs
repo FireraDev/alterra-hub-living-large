@@ -149,7 +149,7 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono.Dialogs
             _destinationDialogController.Initialize(this);
             _destinationDialogController.OnClose += () =>
             {
-                _destinationText.text = $"Destination: {SelectedDestination?.Manager.GetBaseName()}";
+                _destinationText.text = string.Format(Language.main.Get("AHB_CheckoutDestinationFormat"), SelectedDestination?.Manager.GetBaseName());
             };
         }
 
@@ -191,7 +191,7 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono.Dialogs
             _accountBalance.text = Buildables.AlterraHub.AccountBalanceFormat(0);
             _total.text = Buildables.AlterraHub.CheckOutTotalFormat(0);
             _newBalance.text = Buildables.AlterraHub.CheckOutTotalFormat(0);
-            _destinationText.text = "Destination:";
+            _destinationText.text = Language.main.Get("AHB_CheckoutDestination");
             SelectedDestination = null;
         }
     }

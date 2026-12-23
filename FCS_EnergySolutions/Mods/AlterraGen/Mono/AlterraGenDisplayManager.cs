@@ -73,7 +73,7 @@ namespace FCS_EnergySolutions.Mods.AlterraGen.Mono
                 string.IsNullOrWhiteSpace(_unitID.text))
             {
                 QuickLogger.Debug("Setting Unit ID", true);
-                _unitID.text =$"UnitID: { _mono.UnitID}";
+                _unitID.text =string.Format(Language.main.Get("AES_UnitIdFormat"), _mono.UnitID);
                 CancelInvoke(nameof(UpdateUnitID));
             }
         }

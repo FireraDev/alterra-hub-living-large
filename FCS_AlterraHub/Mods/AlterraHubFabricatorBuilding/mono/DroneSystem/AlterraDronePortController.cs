@@ -196,7 +196,7 @@ namespace FCS_AlterraHub.Mods.AlterraHubFabricatorBuilding.Mono.DroneSystem
 
             if (devices == null)
             {
-                QuickLogger.ModMessage($"Failed to find any Hub Depots giving a refund.");
+                QuickLogger.ModMessage(Language.main.Get("AHB_DepotMissingRefund"));
                 VoiceNotificationSystem.main.DisplayMessage($"Your order has been refunded. Please report to FCStudios");
                 foreach (CartItemSaveData cartItem in order.CartItems)
                 {

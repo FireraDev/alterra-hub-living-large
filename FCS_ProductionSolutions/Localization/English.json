@@ -78,5 +78,10 @@
   "DD_DrillDeactivated": "Drill Deactivated",
   "DD_BaseIDErrorFormat": "Base {0} is either to far away or the ID is incorrect.",
   "DD_DrillBeaconPage": "Beacon Settings Page",
-  "DD_NoLubricantFound": "No Lubricant found in player inventory."
+  "DD_NoLubricantFound": "No Lubricant found in player inventory.",
+  "APS_CraftOperationProgressFormat": "Operation: {0}/{1}",
+  "APS_HarvesterUnitIdFormat": "UNIT ID: {0}",
+  "APS_DrillerUnitIdFormat": "Unit ID: {0}",
+  "APS_DrillerRemoteConnectionsFormat": "Remote Storage Connections:\n{0}",
+  "APS_DrillerOutOfRangeFormat": "Deep Driller is too far from base. Check the range in storage settings. {0}"
 }

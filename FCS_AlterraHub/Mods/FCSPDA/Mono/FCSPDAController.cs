@@ -148,8 +148,8 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono
             _cartDropDownManager.Initialize();
             _cartDropDownManager.onTotalChanged += amount =>
             {
-                _cartAmountLabel.text = $"Cart Amount: {amount:n0}";
-                _cartTotalLabel.text = $"Cart Total: {_cartDropDownManager.GetCartCount()}";
+                _cartAmountLabel.text = string.Format(Language.main.Get("AHB_CartAmountFormat"), amount);
+                _cartTotalLabel.text = string.Format(Language.main.Get("AHB_CheckOutTotalFormat"), _cartDropDownManager.GetCartCount());
                 _cartButtonNumber.text = _cartDropDownManager.GetCartCount().ToString();
             };
 
@@ -279,12 +279,12 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono
 
 
             radialMenu.TabAmount = 7;
-            radialMenu.AddEntry(this, ImageUtils.LoadSpriteFromFile(Path.Combine(Mod.GetAssetPath(), "Icons", "HomeSolutionsIcon_W.png")), pageTextLabel, "Home Solutions", PDAPages.HomeSolutions);
-            radialMenu.AddEntry(this, ImageUtils.LoadSpriteFromFile(Path.Combine(Mod.GetAssetPath(), "Icons", "LifeSupportIcon_W.png")), pageTextLabel, "Life Solutions", PDAPages.LifeSolutions);
-            radialMenu.AddEntry(this, ImageUtils.LoadSpriteFromFile(Path.Combine(Mod.GetAssetPath(), "Icons", "EnergySolutionsIcon_W.png")), pageTextLabel, "Energy Solutions", PDAPages.EnergySolutions);
-            radialMenu.AddEntry(this, ImageUtils.LoadSpriteFromFile(Path.Combine(Mod.GetAssetPath(), "Icons", "ProductionSolutionsIcon_W.png")), pageTextLabel, "Production Solutions", PDAPages.ProductionSolutions);
-            radialMenu.AddEntry(this, ImageUtils.LoadSpriteFromFile(Path.Combine(Mod.GetAssetPath(), "Icons", "StoreSolutionsIcon_W.png")), pageTextLabel, "Storage Solutions", PDAPages.StorageSolutions);
-            radialMenu.AddEntry(this, ImageUtils.LoadSpriteFromFile(Path.Combine(Mod.GetAssetPath(), "Icons", "VehicleSolutionsIcon_W.png")), pageTextLabel, "Vehicle Solutions", PDAPages.VehicleSolutions);
+            radialMenu.AddEntry(this, ImageUtils.LoadSpriteFromFile(Path.Combine(Mod.GetAssetPath(), "Icons", "HomeSolutionsIcon_W.png")), pageTextLabel, Language.main.Get("AHB_StoreHome"), PDAPages.HomeSolutions);
+            radialMenu.AddEntry(this, ImageUtils.LoadSpriteFromFile(Path.Combine(Mod.GetAssetPath(), "Icons", "LifeSupportIcon_W.png")), pageTextLabel, Language.main.Get("AHB_StoreLifeSupport"), PDAPages.LifeSolutions);
+            radialMenu.AddEntry(this, ImageUtils.LoadSpriteFromFile(Path.Combine(Mod.GetAssetPath(), "Icons", "EnergySolutionsIcon_W.png")), pageTextLabel, Language.main.Get("AHB_StoreEnergy"), PDAPages.EnergySolutions);
+            radialMenu.AddEntry(this, ImageUtils.LoadSpriteFromFile(Path.Combine(Mod.GetAssetPath(), "Icons", "ProductionSolutionsIcon_W.png")), pageTextLabel, Language.main.Get("AHB_StoreProduction"), PDAPages.ProductionSolutions);
+            radialMenu.AddEntry(this, ImageUtils.LoadSpriteFromFile(Path.Combine(Mod.GetAssetPath(), "Icons", "StoreSolutionsIcon_W.png")), pageTextLabel, Language.main.Get("AHB_StoreStorage"), PDAPages.StorageSolutions);
+            radialMenu.AddEntry(this, ImageUtils.LoadSpriteFromFile(Path.Combine(Mod.GetAssetPath(), "Icons", "VehicleSolutionsIcon_W.png")), pageTextLabel, Language.main.Get("AHB_StoreVehicle"), PDAPages.VehicleSolutions);
             radialMenu.AddEntry(this, ImageUtils.LoadSpriteFromFile(Path.Combine(Mod.GetAssetPath(), "Icons", "MiscIcon_W.png")), pageTextLabel, "Misc", PDAPages.MiscSolutions);
 
             //Set gameobject to toggle for pages
@@ -379,7 +379,7 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono
 
         private void SetCurrentBaseInfoText(string text)
         {
-            _currentBaseInfo.text = $"Current Base : {text}";
+            _currentBaseInfo.text = string.Format(Language.main.Get("AHB_CurrentBaseFormat"), text);
         }
         
         public bool Open()
@@ -617,7 +617,7 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono
                 if (AlterraFabricatorStationController.Main == null)
                 {
                     QuickLogger.Error("FCSStation Main is null!");
-                    QuickLogger.ModMessage("The FCSStation cannot be found please contact FCSStudios for help with this issue. Order will be sent to your inventory");
+                    QuickLogger.ModMessage(Language.main.Get("AHB_StationMissingInventoryFallback"));
                     MakeAPurchase(cart, null, true);
                     return true;
                 }
@@ -692,27 +692,27 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono
             {
                 case PDAPages.HomeSolutions:
                     category = StoreCategory.Home;
-                    _storeLabel.text = "Home Solutions";
+                    _storeLabel.text = Language.main.Get("AHB_StoreHome");
                     break;
                 case PDAPages.LifeSolutions:
                     category = StoreCategory.LifeSupport;
-                    _storeLabel.text = "Life Solutions";
+                    _storeLabel.text = Language.main.Get("AHB_StoreLifeSupport");
                     break;
                 case PDAPages.EnergySolutions:
                     category = StoreCategory.Energy;
-                    _storeLabel.text = "Energy Solutions";
+                    _storeLabel.text = Language.main.Get("AHB_StoreEnergy");
                     break;
                 case PDAPages.ProductionSolutions:
                     category = StoreCategory.Production;
-                    _storeLabel.text = "Production Solutions";
+                    _storeLabel.text = Language.main.Get("AHB_StoreProduction");
                     break;
                 case PDAPages.StorageSolutions:
                     category = StoreCategory.Storage;
-                    _storeLabel.text = "Storage Solutions";
+                    _storeLabel.text = Language.main.Get("AHB_StoreStorage");
                     break;
                 case PDAPages.VehicleSolutions:
                     category = StoreCategory.Vehicles;
-                    _storeLabel.text = "Vehicle Solutions";
+                    _storeLabel.text = Language.main.Get("AHB_StoreVehicle");
                     break;
                 case PDAPages.MiscSolutions:
                     category = StoreCategory.Misc;
@@ -855,7 +855,7 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono
             }
             else
             {
-                QuickLogger.ModMessage($"AlterraHub PDA doesn't have any entry for {Language.main.Get(techType)}");
+                QuickLogger.ModMessage(string.Format(Language.main.Get("AHB_MissingPdaEntryFormat"), Language.main.Get(techType)));
             }
         }
 
@@ -869,7 +869,7 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono
             }
             else
             {
-                QuickLogger.ModMessage($"AlterraHub PDA doesn't have any entry for {Language.main.Get(techType)}");
+                QuickLogger.ModMessage(string.Format(Language.main.Get("AHB_MissingPdaEntryFormat"), Language.main.Get(techType)));
             }
         }
 
@@ -1066,8 +1066,8 @@ namespace FCS_AlterraHub.Mods.FCSPDA.Mono
                 _pendingOrder.Port?.GetBaseName() == null) return;
 
             var isCurrentOrder = AlterraFabricatorStationController.Main.IsCurrentOrder(_shipment.OrderNumber);
-            var status = isCurrentOrder ? "Shipping" : "Pending";
-            _orderName.text = $"Order: {_pendingOrder.OrderNumber}: Destination: {_pendingOrder.Port.GetBaseName()} Status: {status}";
+            var status = isCurrentOrder ? Language.main.Get("AHB_ShipmentShipping") : Language.main.Get("AHB_ShipmentPending");
+            _orderName.text = string.Format(Language.main.Get("AHB_ShipmentStatusFormat"), _pendingOrder.OrderNumber, _pendingOrder.Port.GetBaseName(), status);
             _cancelButton.interactable = !isCurrentOrder;
             _slider.value = AlterraFabricatorStationController.Main.GetOrderCompletionPercentage(_shipment.OrderNumber);
         }

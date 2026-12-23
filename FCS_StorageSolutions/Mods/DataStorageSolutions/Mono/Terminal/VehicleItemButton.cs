@@ -27,7 +27,7 @@ namespace FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Terminal
         {
             base.Update();
             if (_itemContainer != null)
-                TextLineOne = $"Item Count: {_itemContainer.count}";
+                TextLineOne = string.Format(Language.main.Get("ASS_VehicleItemCountFormat"), _itemContainer.count);
         }
 
         internal void Reset()

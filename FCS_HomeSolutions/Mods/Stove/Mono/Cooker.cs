@@ -132,7 +132,7 @@ namespace FCS_HomeSolutions.Mods.Stove.Mono
             if (_cookingQueue.Any())
             {
                 TryStartingNextFoodItem();
-                QuickLogger.ModMessage($"Stove {_mono.UnitID} is cooking.");
+                QuickLogger.ModMessage(string.Format(Language.main.Get("AHS_StoveCookingFormat"), _mono.UnitID));
             }
         }
 

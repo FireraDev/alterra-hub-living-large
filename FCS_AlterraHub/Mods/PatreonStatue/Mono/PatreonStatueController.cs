@@ -199,7 +199,7 @@ namespace FCS_AlterraHub.Mods.PatreonStatue.Mono
             scrollCredits = _totalPatreons > 0;
             if (!scrollCredits)
             {
-                nameSlot.text = "Thank you to our supporters";
+                nameSlot.text = Language.main.Get("AHB_SupporterThanks");
                 counterText.text = string.Empty;
             }
             CancelInvoke(nameof(GetPatreonData));

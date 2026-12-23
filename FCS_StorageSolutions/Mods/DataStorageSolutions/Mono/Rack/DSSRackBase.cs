@@ -58,7 +58,7 @@ namespace FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Rack
             UpdateStorageCount();
             UpdateScreenState();
             Mod.CleanDummyServers();
-            _canvas.FindChild("Home").FindChild("UnitID").GetComponentInChildren<Text>().text = $"UNIT ID: {UnitID}";
+            _canvas.FindChild("Home").FindChild("UnitID").GetComponentInChildren<Text>().text = string.Format(Language.main.Get("ASS_UnitIdFormat"), UnitID);
         }
 
         private void OnBreakerStateChanged(bool value)
@@ -180,7 +180,7 @@ namespace FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Rack
                         break;
                     }
 
-                    QuickLogger.ModMessage("Rack is Full");
+                    QuickLogger.ModMessage(Language.main.Get("ASS_RackFull"));
                 }
             }));
 
@@ -545,9 +545,9 @@ namespace FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Rack
             }
 
 #if SUBNAUTICA
-            main.SetInteractTextRaw($"Power Usage Per Second: {GetPowerUsage()}","");
+            main.SetInteractTextRaw(string.Format(Language.main.Get("ASS_PowerUsageFormat"), GetPowerUsage()),"");
 #else
-            main.SetTextRaw(HandReticle.TextType.Hand,$"Power Usage Per Second: {GetPowerUsage()}");
+            main.SetTextRaw(HandReticle.TextType.Hand,string.Format(Language.main.Get("ASS_PowerUsageFormat"), GetPowerUsage()));
 #endif
             main.SetIcon(HandReticle.IconType.Info);
         }

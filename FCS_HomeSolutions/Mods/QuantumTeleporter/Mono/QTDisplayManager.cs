@@ -352,7 +352,7 @@ namespace FCS_HomeSolutions.Mods.QuantumTeleporter.Mono
 
         public void RefreshBaseName(string name)
         {
-            _baseName.text = $"UnitID: {_mono.UnitID} - {name}";
+            _baseName.text = string.Format(Language.main.Get("AHS_TeleporterUnitNameFormat"), _mono.UnitID, name);
         }
 
         public void ShowTeleportPage(bool value)

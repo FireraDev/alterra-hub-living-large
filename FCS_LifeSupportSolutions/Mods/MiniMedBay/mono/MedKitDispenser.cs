@@ -35,11 +35,11 @@ namespace FCS_LifeSupportSolutions.Mods.MiniMedBay.mono
                     main.SetIcon(HandReticle.IconType.Hand, 1f);
 #if SUBNAUTICA
                     main.SetInteractTextRaw(AuxPatchers.TakeMedKit(),
-                        $"Progress: {Mathf.FloorToInt(_mono.Container.Progress * 100)}%");
+                        string.Format(Language.main.Get("ALS_MedkitProgressFormat"), Mathf.FloorToInt(_mono.Container.Progress * 100)));
 #else
                     main.SetTextRaw(HandReticle.TextType.Hand, AuxPatchers.TakeMedKit());
                     main.SetTextRaw(HandReticle.TextType.HandSubscript,
-                        $"Progress: {Mathf.FloorToInt(_mono.Container.Progress * 100)}%");
+                        string.Format(Language.main.Get("ALS_MedkitProgressFormat"), Mathf.FloorToInt(_mono.Container.Progress * 100)));
 #endif
                 }
                 else

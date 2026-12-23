@@ -116,7 +116,7 @@ namespace FCS_ProductionSolutions.Mods.DeepDriller.HeavyDuty.Mono
             if (!string.IsNullOrWhiteSpace(_mono?.UnitID) && !string.IsNullOrWhiteSpace(_unitID?.text))
             {
                 QuickLogger.Debug("Setting Unit ID", true);
-                _unitID.text = $"UnitID: {_mono.UnitID}";
+                _unitID.text = string.Format(Language.main.Get("APS_DrillerUnitIdFormat"), _mono.UnitID);
                 UpdateBeaconName();
             }
         }
@@ -704,7 +704,7 @@ namespace FCS_ProductionSolutions.Mods.DeepDriller.HeavyDuty.Mono
         internal void RefreshAlterraStorageList(int amount)
         {
             if(_alterraStorageInformation == null) return;
-            _alterraStorageInformation.text = $"Remote Storage Connections:\n{amount}";
+            _alterraStorageInformation.text = string.Format(Language.main.Get("APS_DrillerRemoteConnectionsFormat"), amount);
         }
 
         private void OnUpgradeUpdate(UpgradeFunction obj)

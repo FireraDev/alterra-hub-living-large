@@ -69,7 +69,7 @@ namespace FCS_AlterraHub.Mono
                             {
                                 if (_extractingItems == false)
                                 {
-                                    QuickLogger.ModMessage($"Extracting items from {vehicleName} storage...");
+                                    QuickLogger.ModMessage(string.Format(Language.main.Get("AHB_ExtractingVehicleStorageFormat"), vehicleName));
                                 }
                                 _extractingItems = true;
                                 yield return new WaitForSeconds(ExtractInterval);

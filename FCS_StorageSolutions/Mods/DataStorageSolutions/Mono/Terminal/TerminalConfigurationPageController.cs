@@ -20,11 +20,11 @@ namespace FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Terminal
         {
             _mono = mono;
             _moonpoolPage = GameObjectHelpers.FindGameObject(gameObject, "MoonpoolBTN").EnsureComponent<FCSButton>();
-            _moonpoolPage.TextLineOne = "Go to moonpool configuration.";
+            _moonpoolPage.TextLineOne = Language.main.Get("ASS_OpenMoonpoolConfiguration");
             _moonpoolPage.Subscribe(() => GoToPage(TerminalPages.MoonPoolSettings));
 
             _craftingPage = GameObjectHelpers.FindGameObject(gameObject, "CraftingBTN").EnsureComponent<FCSButton>();
-            _craftingPage.TextLineOne = "Go to crafting configuration.";
+            _craftingPage.TextLineOne = Language.main.Get("ASS_OpenCraftingConfiguration");
             _craftingPage.Subscribe(() => GoToPage(TerminalPages.Crafting));
         }
 

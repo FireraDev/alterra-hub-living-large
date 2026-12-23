@@ -283,7 +283,7 @@ namespace FCS_HomeSolutions.Buildables
                 _nameController.SetMaxChar(100);
             }
 
-            TextLineOne = "Click change the sign text.";
+            TextLineOne = Language.main.Get("AHS_ChangeSignText");
 
             _initialized = true;
         }
@@ -314,7 +314,7 @@ namespace FCS_HomeSolutions.Buildables
         private void Start()
         {
             _transform = transform;
-            TextLineOne = "Click to change the arrow direction";
+            TextLineOne = Language.main.Get("AHS_ChangeArrowDirection");
         }
 
         public override void OnPointerClick(PointerEventData eventData)

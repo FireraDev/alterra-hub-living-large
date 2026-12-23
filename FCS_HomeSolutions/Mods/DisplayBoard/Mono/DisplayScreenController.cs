@@ -168,7 +168,7 @@ namespace FCS_HomeSolutions.Mods.DisplayBoard.Mono
                     _temperature = Mathf.Max(_temperature, main.GetTemperature(transform.position));
                     var temp = Language.main.GetFormat("ThermalPlantCelsius", _temperature);
 
-                    _informationText.text =  string.IsNullOrWhiteSpace(temp) ? "LOADING" : temp;
+                    _informationText.text =  string.IsNullOrWhiteSpace(temp) ? Language.main.Get("AHS_DisplayLoading") : temp;
                     float value = _temperature / 100f;
                     //_informationText.material.SetFloat(ShaderPropertyID._Amount, value);
                     if (_temperature < 25f)
@@ -192,7 +192,7 @@ namespace FCS_HomeSolutions.Mods.DisplayBoard.Mono
                 else
                 {
                     _informationText.color = Color.white;
-                    _informationText.text = "LOADING";
+                    _informationText.text = Language.main.Get("AHS_DisplayLoading");
                 }
             }
         }
@@ -208,13 +208,13 @@ namespace FCS_HomeSolutions.Mods.DisplayBoard.Mono
                     _titleText.text = string.Empty;
                     break;
                 case DisplayMode.BaseHullStrength:
-                    _titleText.text = "HULL STRENGTH";
+                    _titleText.text = Language.main.Get("AHS_DisplayHullStrength");
                     break;
                 case DisplayMode.Temperature:
-                    _titleText.text = "TEMPERATURE";
+                    _titleText.text = Language.main.Get("AHS_DisplayTemperature");
                     break;
                 case DisplayMode.Biome:
-                    _titleText.text = "BIOME";
+                    _titleText.text = Language.main.Get("AHS_DisplayBiome");
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();

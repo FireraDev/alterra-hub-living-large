@@ -428,7 +428,7 @@ namespace FCS_EnergySolutions.Mods.TelepowerPylon.Mono
             var result = techType == BaseTelepowerPylonManager.Mk2UpgradeTechType || techType == BaseTelepowerPylonManager.Mk3UpgradeTechType;
             if (!result)
             {
-                QuickLogger.ModMessage("Only Telepower Pylon Upgrade MK2 and MK3 Allowed.");
+                QuickLogger.ModMessage(Language.main.Get("AES_TelepowerUpgradeOnly"));
             }
 
             return result;
@@ -439,7 +439,7 @@ namespace FCS_EnergySolutions.Mods.TelepowerPylon.Mono
             var result = pickupable.GetTechType() == BaseTelepowerPylonManager.Mk2UpgradeTechType || pickupable.GetTechType() == BaseTelepowerPylonManager.Mk3UpgradeTechType;
             if (!result)
             {
-                QuickLogger.ModMessage("Only Telepower Pylon Upgrade MK2 and MK3 Allowed.");
+                QuickLogger.ModMessage(Language.main.Get("AES_TelepowerUpgradeOnly"));
             }
 
             return result;

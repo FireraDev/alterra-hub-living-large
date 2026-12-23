@@ -351,7 +351,7 @@ namespace FCS_AlterraHub.Mods.AlterraHubDepot.Mono
         public override void RefreshUI()
         {
             if (_status == null || _storage == null) return;
-            _status.text = _storage.Count > 0 ? "PICK AVAILABLE" : "EMPTY";
+            _status.text = _storage.Count > 0 ? Language.main.Get("AHB_DepotPickupAvailable") : Language.main.Get("AHB_DepotEmpty");
         }
 
         public int GetFreeSlotsCount()

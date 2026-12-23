@@ -26,5 +26,9 @@
   "AG_PowerUnitLBL": "kW:",
   "AG_BatteryPercentageLBL": "Battery Percentage:",
   "AG_BreakerStateLBL": "Breaker State:",
-  "AG_ItemCounterFormat": "Items: {0} / {1}"
+  "AG_ItemCounterFormat": "Items: {0} / {1}",
+  "AES_UseTerminal": "Use Terminal",
+  "AES_TelepowerUpgradeOnly": "Only Telepower Pylon MK2 and MK3 upgrades are allowed.",
+  "AES_BaseNameFormat": "Base Name: {0}",
+  "AES_UnitIdFormat": "Unit ID: {0}"
 }

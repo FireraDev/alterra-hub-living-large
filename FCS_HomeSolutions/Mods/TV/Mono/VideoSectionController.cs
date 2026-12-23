@@ -310,10 +310,10 @@ namespace FCS_HomeSolutions.Mods.TV.Mono
             HandReticle main = HandReticle.main;
             
 #if SUBNAUTICA
-            main.SetInteractTextRaw(_fullName,"Click to play");
+            main.SetInteractTextRaw(_fullName,Language.main.Get("AHS_ClickToPlay"));
 #else
             main.SetTextRaw(HandReticle.TextType.Use, _fullName);
-            main.SetTextRaw(HandReticle.TextType.UseSubscript, "Click to play");
+            main.SetTextRaw(HandReticle.TextType.UseSubscript, Language.main.Get("AHS_ClickToPlay"));
 #endif
         }
     }

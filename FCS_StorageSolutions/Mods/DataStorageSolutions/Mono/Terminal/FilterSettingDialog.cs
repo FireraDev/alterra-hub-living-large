@@ -38,37 +38,37 @@ namespace FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Terminal
             if (button.Equals("ToggleButton_1"))
             {
                 _mono.ChangeStorageFilter(StorageType.Servers);
-                _label.text = "SERVERS";
+                _label.text = Language.main.Get("ASS_FilterServers");
             }
 
             if (button.Equals("ToggleButton_2"))
             {
                 _mono.ChangeStorageFilter(StorageType.RemoteStorage);
-                _label.text = "REMOTE STORAGE UNIT";
+                _label.text = Language.main.Get("ASS_FilterRemoteStorage");
             }
 
             if (button.Equals("ToggleButton_3"))
             {
                 _mono.ChangeStorageFilter(StorageType.StorageLockers);
-                _label.text = "STORAGE LOCKERS";
+                _label.text = Language.main.Get("ASS_FilterLockers");
             }
 
             if (button.Equals("ToggleButton_4"))
             {
                 _mono.ChangeStorageFilter(StorageType.SeaBreeze);
-                _label.text = "SEABREEZE";
+                _label.text = Language.main.Get("ASS_FilterSeaBreeze");
             }
 
             if (button.Equals("ToggleButton_5"))
             {
                 _mono.ChangeStorageFilter(StorageType.Harvester);
-                _label.text = "HARVESTER";
+                _label.text = Language.main.Get("ASS_FilterHarvester");
             }
 
             if (button.Equals("ToggleButton_6"))
             {
                 _mono.ChangeStorageFilter(StorageType.Replicator);
-                _label.text = "REPLICATOR";
+                _label.text = Language.main.Get("ASS_FilterReplicator");
             }
         }
 

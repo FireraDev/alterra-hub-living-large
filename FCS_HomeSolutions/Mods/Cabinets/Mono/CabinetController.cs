@@ -69,7 +69,7 @@ namespace FCS_HomeSolutions.Mods.Cabinets.Mono
 
             HandReticle.main.SetIcon(HandReticle.IconType.Hand, 1f);
 #if BELOWZERO
-            HandReticle.main.SetTextRaw(HandReticle.TextType.Hand, "OpenLocker");
+            HandReticle.main.SetTextRaw(HandReticle.TextType.Hand, Language.main.Get("OpenLocker"));
 #else
             HandReticle.main.SetInteractText("OpenLocker");
 #endif

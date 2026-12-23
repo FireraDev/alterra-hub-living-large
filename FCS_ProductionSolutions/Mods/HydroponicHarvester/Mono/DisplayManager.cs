@@ -160,7 +160,7 @@ namespace FCS_ProductionSolutions.Mods.HydroponicHarvester.Mono
         {
             _powerUsagePerSecond.text = AuxPatchers.PowerUsagePerSecondFormat(_mono.GetPowerUsage());
             _generationTime.text = AuxPatchers.GenerationTimeFormat(Convert.ToSingle(_mono.GrowBedManager.GetCurrentSpeedMode()));
-            _unitID.text = $"UNIT ID: {_mono.UnitID}";
+            _unitID.text = string.Format(Language.main.Get("APS_HarvesterUnitIdFormat"), _mono.UnitID);
         }
 
         public void OpenDnaSamplesPage(SlotItemTab slotItemTab)

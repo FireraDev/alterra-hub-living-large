@@ -21,7 +21,7 @@ namespace FCS_AlterraHub.Mods.AlterraHubFabricatorBuilding.Mono
         {
             if (!_controller.IsPowerOn)
             {
-                _message.text = $"Generator offline please replace powercells. Amount need {OccupiedSlotsCount()}/5";
+                _message.text = string.Format(Language.main.Get("AHB_GeneratorOfflineFormat"), OccupiedSlotsCount());
             }
 
             if (IsAllSlotsOccupied())
@@ -31,9 +31,9 @@ namespace FCS_AlterraHub.Mods.AlterraHubFabricatorBuilding.Mono
 
             if (_controller.IsPowerOn && !_hasBeenActivated)
             {
-                _message.text = "System Activated";
+                _message.text = Language.main.Get("AHB_GeneratorActivated");
                 _message.color = Color.green;
-                _status.text = "System OK";
+                _status.text = Language.main.Get("AHB_GeneratorReady");
                 _status.color = Color.green;
                 _activateBtn.gameObject.SetActive(false);
                 _hasBeenActivated = true;

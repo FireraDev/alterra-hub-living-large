@@ -27,7 +27,7 @@ namespace FCS_EnergySolutions.Mods.JetStreamT242.Mono
         private void Start()
         {
             FCSAlterraHubService.PublicAPI.RegisterDevice(this, Mod.JetStreamT242TabID, Mod.ModPackID);
-            _unitID.text = $"UnitID: {UnitID}";
+            _unitID.text = string.Format(Language.main.Get("AES_UnitIdFormat"), UnitID);
         }
 
         private void OnEnable()

@@ -9,5 +9,9 @@
   "ALS_HealPlayer": "Heal Player",
   "ALS_TakeOxygen": "TAKE OXYGEN",
   "ALS_TakeOxygenDesc": "Gives you oxygen directly from the base utility unit",
-  "ALS_HasPipeAttachment": "Tank has pipe attached please disconnect pipe to deconstruct."
+  "ALS_HasPipeAttachment": "Tank has pipe attached please disconnect pipe to deconstruct.",
+  "ALS_SearchingForOxygenPipe": "Searching for Oxygen Pipe",
+  "ALS_OxygenTanksFormat": "Active Tanks: {0}, Required Tank Count: {1}",
+  "ALS_OxygenTankUnitFormat": "{0} - {1}",
+  "ALS_MedkitProgressFormat": "Progress: {0}%"
 }

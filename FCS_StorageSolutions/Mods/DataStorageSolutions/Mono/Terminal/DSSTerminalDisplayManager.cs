@@ -227,16 +227,16 @@ namespace FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Terminal
                 _itemTransceiverPage.Initialize(this);
                 
                 var screenToggleObj = GameObjectHelpers.FindGameObject(gameObject, "ServerToggleBTN").AddComponent<FCSButton>();
-                screenToggleObj.TextLineOne = "Change screen";
+                screenToggleObj.TextLineOne = Language.main.Get("ASS_ChangeScreen");
                 screenToggleObj.Subscribe((() =>
                 {
                     GoToTerminalPage(TerminalPages.Configuration);
                 }));
 
-                //InterfaceHelpers.CreateButton(screenToggleObj, "ScreenToggleBTN", InterfaceButtonMode.Background, OnButtonClick, Color.gray, Color.white, 2.4f, "Change screen");
+                //InterfaceHelpers.CreateButton(screenToggleObj, "ScreenToggleBTN", InterfaceButtonMode.Background, OnButtonClick, Color.gray, Color.white, 2.4f, Language.main.Get("ASS_ChangeScreen"));
 
                 var configurationToggleBTN = GameObjectHelpers.FindGameObject(gameObject, "ConfigurationToggleBTN");
-                InterfaceHelpers.CreateButton(configurationToggleBTN, "ConfigurationToggleBTN", InterfaceButtonMode.Background, OnButtonClick, Color.gray, Color.white, 2.4f, "Change screen");
+                InterfaceHelpers.CreateButton(configurationToggleBTN, "ConfigurationToggleBTN", InterfaceButtonMode.Background, OnButtonClick, Color.gray, Color.white, 2.4f, Language.main.Get("ASS_ChangeScreen"));
 
                 var addToBaseBTNObj = InterfaceHelpers.FindGameObject(gameObject, "AddToBaseBTN");
                 InterfaceHelpers.CreateButton(addToBaseBTNObj, "BaseDump", InterfaceButtonMode.Background,

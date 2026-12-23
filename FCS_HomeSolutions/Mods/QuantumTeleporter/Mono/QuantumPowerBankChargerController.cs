@@ -300,7 +300,7 @@ namespace FCS_HomeSolutions.Mods.QuantumTeleporter.Mono
         public override float GetPowerUsage()
         {
             var amount = _locked ? 0.7f : 0f;
-            _powerUsagePerSecond.text = $"Power Usage Per Second : {amount}";
+            _powerUsagePerSecond.text = string.Format(Language.main.Get("AHS_ChargerPowerUseFormat"), amount);
             return amount;
         }
 

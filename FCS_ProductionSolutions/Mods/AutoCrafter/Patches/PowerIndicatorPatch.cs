@@ -774,7 +774,7 @@ namespace FCS_ProductionSolutions.Mods.AutoCrafter.Patches
                 }
             }
             
-            _craftingAmount.text = reset ? "Operation: 0/0" : $"Operation: {_operation?.AmountCompleted ?? 0}/{_operation?.Amount ?? 0}";
+            _craftingAmount.text = string.Format(Language.main.Get("APS_CraftOperationProgressFormat"), reset ? 0 : (_operation?.AmountCompleted ?? 0), reset ? 0 : (_operation?.Amount ?? 0));
         }
 
         internal void OnComplete()

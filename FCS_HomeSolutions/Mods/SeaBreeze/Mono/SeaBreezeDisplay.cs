@@ -54,7 +54,7 @@ namespace FCS_HomeSolutions.Mods.SeaBreeze.Mono
                 string.IsNullOrWhiteSpace(_unitID.text))
             {
                 QuickLogger.Debug("Setting Unit ID", true);
-                _unitID.text = $"UnitID: { _mono.UnitID}";
+                _unitID.text = string.Format(Language.main.Get("AHS_UnitIdFormat"), _mono.UnitID);
                 CancelInvoke(nameof(UpdateUnitID));
             }
         }
